@@ -1,0 +1,17 @@
+# Render Blueprint — one Node web service. MERIDIAN_URL and MERIDIAN_KEY are set in Render's dashboard
+# (sync: false), never in this file.
+services:
+  - type: web
+    name: rbi-demo
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MERIDIAN_URL
+        sync: false
+      - key: MERIDIAN_KEY
+        sync: false

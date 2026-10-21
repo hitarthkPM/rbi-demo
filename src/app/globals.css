@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* A bank compliance office: navy and paper. Colour means state — teal done, amber waiting on a
+   person in Meridian, red failed, navy an action. Everything else is neutral. */
+@theme {
+  --color-page: #f4f5f7;
+  --color-card: #ffffff;
+  --color-line: #dde1e7;
+  --color-ink: #14213d;
+  --color-muted: #4f5d75;
+  --color-faint: #8a94a6;
+  --color-brand: #1d3a6e;
+  --color-brand-dark: #142a52;
+  --color-brand-soft: #e8eef8;
+  --color-done: #0f766e;
+  --color-done-soft: #e6f4f2;
+  --color-wait: #a45200;
+  --color-wait-soft: #fff4e0;
+  --color-fail: #b00020;
+  --color-fail-soft: #fdecee;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
