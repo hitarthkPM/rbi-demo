@@ -4,8 +4,9 @@
 
 See `README.md`. Rules this app keeps:
 
-- **Only `src/lib/meridian.ts` talks to Meridian**, server-side, on this app's own key (`MERIDIAN_KEY`).
-  Never from a client component; the key never reaches the browser.
+- **Only `src/lib/meridian.ts` talks to Meridian**, server-side, as this app's own calling system (a key
+  pair: `MERIDIAN_CLIENT_ID` + `MERIDIAN_PRIVATE_KEY`, a 5-minute token signed per call). Never from a
+  client component; the private key never reaches the browser.
 - **No data of its own.** Each step is one published agent, started with that agent's run inputs and
   shown from what it RETURNS (its End card). Run ids are kept in the browser (localStorage) so a reload
   shows every step again; Start over forgets them.

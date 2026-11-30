@@ -19,7 +19,7 @@ forgets them in this browser.
 ## Running it
 
 ```bash
-cp .env.example .env.local     # then fill MERIDIAN_KEY
+cp .env.example .env.local     # then fill MERIDIAN_PRIVATE_KEY
 npm install
 npm run dev                    # http://localhost:3007
 ```
@@ -27,12 +27,22 @@ npm run dev                    # http://localhost:3007
 | Setting | What it is |
 |---|---|
 | `MERIDIAN_URL` | the Meridian console to drive — the BFSI installation |
-| `MERIDIAN_KEY` | a calling-system key (`usk_…`) from an RBI agent's **Invoke** page, allowed the four RBI agents |
+| `MERIDIAN_CLIENT_ID` | this app's Client ID in Meridian — `rbi-demo`, the system's name as Meridian slugs it |
+| `MERIDIAN_PRIVATE_KEY` | this app's PRIVATE key (EC P-256, PKCS#8 PEM). Every call to Meridian carries a token it signs, good for 5 minutes; Meridian holds only the public half — an RBI agent → **Invoke** → **Add a system** → "RBI demo", paste the public key. Every run is recorded as started by RBI demo |
 
-Both are read on the server only; the key never reaches the browser.
+All are read on the server only; the private key never reaches the browser. A key pair (allow the
+system on all four RBI agents):
+
+```bash
+openssl ecparam -name prime256v1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt > private.pem
+openssl pkey -in private.pem -pubout      # the PUBLIC key — paste it in Meridian
+```
+Put the private key in `MERIDIAN_PRIVATE_KEY` (its line breaks as they are, or as `\n`) and delete
+the file. Or press **Generate a key pair** in Meridian's Add a system and use the file it downloads.
 
 ## Deploying on Render
 
 `render.yaml` is a Blueprint for one Node web service (`npm ci && npm run build`, `npm start`, health
-check `/api/health`). In Render: **New → Blueprint**, pick this repo, then set `MERIDIAN_URL` and
-`MERIDIAN_KEY` on the service — never in the repo.
+check `/api/health`). In Render: **New → Blueprint**, pick this repo, then set `MERIDIAN_URL`,
+`MERIDIAN_CLIENT_ID` and `MERIDIAN_PRIVATE_KEY` on the service — never in the repo, and a key pair of
+its own for that installation, never the laptop's.

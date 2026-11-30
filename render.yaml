@@ -1,4 +1,4 @@
-# Render Blueprint — one Node web service. MERIDIAN_URL and MERIDIAN_KEY are set in Render's dashboard
+# Render Blueprint — one Node web service. MERIDIAN_URL, MERIDIAN_CLIENT_ID and MERIDIAN_PRIVATE_KEY are set in Render's dashboard
 # (sync: false), never in this file.
 services:
   - type: web
@@ -13,5 +13,7 @@ services:
         value: "22"
       - key: MERIDIAN_URL
         sync: false
-      - key: MERIDIAN_KEY
+      - key: MERIDIAN_CLIENT_ID
+        sync: false
+      - key: MERIDIAN_PRIVATE_KEY
         sync: false
